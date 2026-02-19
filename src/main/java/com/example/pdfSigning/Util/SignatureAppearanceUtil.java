@@ -15,10 +15,8 @@ import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 import org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotationWidget;
 import org.apache.pdfbox.pdmodel.interactive.annotation.PDAppearanceDictionary;
 import org.apache.pdfbox.pdmodel.interactive.annotation.PDAppearanceStream;
-import org.apache.pdfbox.pdmodel.interactive.digitalsignature.PDSignature;
 import org.apache.pdfbox.pdmodel.interactive.form.PDAcroForm;
 import org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField;
-import org.apache.pdfbox.util.Matrix;
 
 
 //creating a separate visual signature template pdf
@@ -38,12 +36,20 @@ public class SignatureAppearanceUtil {
 	    doc.addPage(page);
 
 	    //create acro form
-	    PDAcroForm acroForm = new PDAcroForm(doc);
-	    doc.getDocumentCatalog().setAcroForm(acroForm);
+	    PDAcroForm acroForm = doc.getDocumentCatalog().getAcroForm();
+
+	    if (acroForm == null) {
+	        acroForm = new PDAcroForm(doc);
+	        doc.getDocumentCatalog().setAcroForm(acroForm);
+	    }
+
+	    acroForm.setSignaturesExist(true);
+	    acroForm.setAppendOnly(true);
 
 	    PDSignatureField signatureField = new PDSignatureField(acroForm);
 	    signatureField.setPartialName("Signature_"+(existingCount+1));
 
+	    
 	    //get widget - visible representation of a field
 	    PDAnnotationWidget widget = signatureField.getWidgets().get(0);
 	    //set position
@@ -63,7 +69,7 @@ public class SignatureAppearanceUtil {
 	    appearanceStream.setBBox(new PDRectangle(rect.getWidth(), rect.getHeight()));
 	    appearanceStream.setMatrix(new java.awt.geom.AffineTransform());
 
-	    //draw text
+	    //draw text-seal content
 	    try (PDPageContentStream cs =
 	                 new PDPageContentStream(doc, appearanceStream)) {
 

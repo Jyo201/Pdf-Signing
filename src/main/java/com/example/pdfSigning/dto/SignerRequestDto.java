@@ -8,7 +8,7 @@ public class SignerRequestDto {
     private String reason;
     private String location;
     //for single page
-    private int pageIndex;
+   // private int pageIndex;
     private float x;
     private float y;
     private float width;
@@ -17,6 +17,8 @@ public class SignerRequestDto {
     private boolean signAllPages;
     //for custom pages
     private List<Integer> customPages;
+    private boolean frontendCoordinates;
+
 
     
 	public String getInputPath() {
@@ -43,12 +45,12 @@ public class SignerRequestDto {
 	public void setLocation(String location) {
 		this.location = location;
 	}
-	public int getPageIndex() {
-		return pageIndex;
-	}
-	public void setPageIndex(int pageIndex) {
-		this.pageIndex = pageIndex;
-	}
+//	public int getPageIndex() {
+//		return pageIndex;
+//	}
+//	public void setPageIndex(int pageIndex) {
+//		this.pageIndex = pageIndex;
+//	}
 	public float getX() {
 		return x;
 	}
@@ -84,5 +86,11 @@ public class SignerRequestDto {
 	}
 	public void setCustomPages(List<Integer> customPages) {
 		this.customPages = customPages;
+	}
+	public boolean isFrontendCoordinates() {
+		return frontendCoordinates;
+	}
+	public void setFrontendCoordinates(boolean frontendCoordinates) {
+		this.frontendCoordinates = frontendCoordinates;
 	}
 }
