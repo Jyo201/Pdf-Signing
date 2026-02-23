@@ -1,3 +1,4 @@
+
 package com.example.pdfSigning.signing;
 
 import java.io.FileOutputStream;
@@ -43,9 +44,6 @@ public class CryptoSignatureService {
 
         SignatureOptions options =new SignatureOptions();
         
-     // Bind properly
-        field.setValue(signature);
-
         // Sign
         document.addSignature(
                 signature,
@@ -53,9 +51,11 @@ public class CryptoSignatureService {
                 options
         );
         
-        // Bind properly
-        field.setValue(signature);
+     // CRITICAL — bind after addSignature
+        //field.getCOSObject() .setItem(COSName.V, signature.getCOSObject());
 
+       // field.setValue(signature);
+        
         document.saveIncremental(fos);
     }
 }
